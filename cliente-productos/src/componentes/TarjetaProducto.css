@@ -1,0 +1,89 @@
+.tarjeta-producto {
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 16px;
+  background-color: #ffffff;
+  color: #111827;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tarjeta-producto.no-disponible {
+  background-color: #f9fafb;
+  opacity: 0.9;
+}
+
+.tarjeta-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.tarjeta-titulo {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.tarjeta-precio {
+  font-weight: 700;
+  color: #1d4ed8;
+}
+
+.tarjeta-descripcion {
+  margin: 0;
+  color: #374151;
+}
+
+.tarjeta-descripcion.vacia {
+  font-style: italic;
+  color: #6b7280;
+}
+
+.tarjeta-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.estado-badge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.estado-badge.ok {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.estado-badge.sin-stock {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.tarjeta-acciones {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.btn-secundario {
+  padding: 6px 10px;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+  background-color: #f3f4f6;
+  cursor: pointer;
+}
+
+.btn-peligro {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  background-color: #dc2626;
+  color: #ffffff;
+  cursor: pointer;
+}

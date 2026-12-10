@@ -129,3 +129,68 @@ def producto_detalle(request, pk):
         return JsonResponse({"mensaje": f"Producto {pk} eliminado."}, status=200)
 
     return JsonResponse({"error": "Método no permitido."}, status=405)
+
+    
+
+
+    /
+    def _parsear_json(request):
+    """Parsea el cuerpo JSON de la petición. Devuelve (datos, None) o (None, error_msg)."""
+    if not request.body:
+        return None, "El cuerpo de la petición está vacío."
+    try:
+        datos = json.loads(request.body.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return None, "El cuerpo de la petición no es un JSON válido."
+    if not isinstance(datos, dict):
+        return None, "El JSON debe ser un objeto clave-valor."
+    return datos, None
+
+
+def _validar_y_limpiar_datos(datos, parcial=False):
+    """Valida y limpia los campos de Producto. Devuelve (limpios, errores)."""
+    limpios = {}
+    errores = {}
+
+    if not parcial or "nombre" in datos:
+        nombre = datos.get("nombre")
+        if not isinstance(nombre, str) or not nombre.strip():
+            errores["nombre"] = "El nombre es obligatorio y debe ser texto no vacío."
+        else:
+            limpios["nombre"] = nombre.strip()
+
+    if not parcial or "descripcion" in datos:
+        descripcion = datos.get("descripcion", "")
+        if descripcion is None:
+            limpios["descripcion"] = ""
+        elif not isinstance(descripcion, str):
+            errores["descripcion"] = "La descripción debe ser una cadena de texto."
+        else:
+            limpios["descripcion"] = descripcion.strip()
+
+    if not parcial or "precio" in datos:
+        precio = datos.get("precio")
+        try:
+            precio_dec = Decimal(str(precio))
+            if precio_dec <= 0:
+                errores["precio"] = "El precio debe ser mayor que 0."
+            else:
+                limpios["precio"] = precio_dec
+        except (InvalidOperation, TypeError, ValueError):
+            errores["precio"] = "El precio debe ser un número válido mayor que 0."
+
+    if not parcial or "stock" in datos:
+        stock = datos.get("stock")
+        if isinstance(stock, bool) or not isinstance(stock, int) or stock < 0:
+            errores["stock"] = "El stock debe ser un número entero mayor o igual a 0."
+        else:
+            limpios["stock"] = stock
+
+    if not parcial or "disponible" in datos:
+        disponible = datos.get("disponible")
+        if not isinstance(disponible, bool):
+            errores["disponible"] = "El campo disponible debe ser booleano (true/false)."
+        else:
+            limpios["disponible"] = disponible
+
+    return limpios, errores
