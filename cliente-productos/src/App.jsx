@@ -291,12 +291,13 @@ function App() {
       ) : (
         <div style={{ display: "grid", gap: "1rem" }}>
           {productosFiltrados.map((producto) => (
-            <TarjetaProducto
-              key={producto.id}
-              producto={producto}
-              onCambiarDisponibilidad={handleCambiarDisponibilidad}
-              onEliminar={handleEliminar}
-            />
+          <TarjetaProducto
+             key={producto.id}
+             producto={producto}
+            deshabilitado={!estaAutenticado}
+            onCambiarDisponibilidad={handleCambiarDisponibilidad}
+             onEliminar={handleEliminar}
+          />
           ))}
         </div>
       )}
